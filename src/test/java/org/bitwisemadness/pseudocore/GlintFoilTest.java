@@ -27,7 +27,10 @@ import org.junit.jupiter.api.Test;
 class GlintFoilTest {
 
     private static final Path MODS_TOML =
-            Path.of("src/main/templates/META-INF/neoforge.mods.toml");
+                        // Per-loader template dir (the Stonecutter tree): the neoforge toml
+            // lives under src/main/templates/neoforge/. When a forge/fabric
+            // node joins, this path conditions on the loader like the build does.
+            Path.of("src/main/templates/neoforge/META-INF/neoforge.mods.toml");
     private static final Path MIXINS_JSON = Path.of("src/main/resources/pseudocore.mixins.json");
     private static final Path BEAST_ITEM = Path.of(
             "src/main/java/org/bitwisemadness/pseudocore/item/PseudocoreItem.java");
