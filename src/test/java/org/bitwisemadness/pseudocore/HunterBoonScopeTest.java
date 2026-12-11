@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -57,3 +58,4 @@ class HunterBoonScopeTest {
                 "no dragon-line core may join the beast tag");
     }
 }
+//?}

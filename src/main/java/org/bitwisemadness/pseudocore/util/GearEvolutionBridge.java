@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.util;
 
 import net.minecraft.core.component.DataComponents;
@@ -76,3 +77,4 @@ public final class GearEvolutionBridge {
         });
     }
 }
+//?}

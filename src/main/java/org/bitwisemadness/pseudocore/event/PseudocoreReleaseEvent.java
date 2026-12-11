@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.event;
 
 import net.minecraft.server.level.ServerLevel;
@@ -70,3 +71,4 @@ public final class PseudocoreReleaseEvent extends Event {
         return releaser;
     }
 }
+//?}

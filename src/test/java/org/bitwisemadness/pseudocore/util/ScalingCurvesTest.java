@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.util;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -70,3 +71,4 @@ class ScalingCurvesTest {
                 "both built-ins ship pre-registered");
     }
 }
+//?}

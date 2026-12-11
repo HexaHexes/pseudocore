@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.registry;
 
 import net.minecraft.core.component.DataComponentType;
@@ -18,3 +19,4 @@ public final class ModDataComponents {
     public static void register() {
     }
 }
+//?}

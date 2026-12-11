@@ -6,9 +6,10 @@ plugins {
     id("dev.kikugie.stonecutter")
     // Pre-register the loader toolkits on the build classpath (apply false) so
     // the per-node scripts can apply them by id without a version. Only
-    // ModDevGradle is used today; LegacyForge (forge <= 1.20.1) and Loom
-    // (fabric) join when this repo grows those targets.
+    // ModDevGradle is used today; Loom is the 1.21.1-fabric node's
+    // toolkit, and LegacyForge joins when that target grows.
     id("net.neoforged.moddev") version "2.0.148" apply false
+    id("fabric-loom") version "1.13-SNAPSHOT" apply false
     // The formatting gate lives on the root project. Spotless refuses targets
     // outside the project directory, and the nodes' project dir is
     // versions/<node> while the shared sources live at the repo root - a

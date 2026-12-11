@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.data;
 
 import com.google.gson.JsonArray;
@@ -128,3 +129,4 @@ public final class PseudocoreEnchantmentProvider implements DataProvider {
         return "Pseudocore enchantments";
     }
 }
+//?}

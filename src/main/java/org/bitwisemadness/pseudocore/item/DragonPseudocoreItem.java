@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.item;
 
 import com.iafenvoy.iceandfire.entity.DragonBaseEntity;
@@ -158,3 +159,4 @@ public class DragonPseudocoreItem extends DragonHornItem {
         return InteractionResult.PASS;
     }
 }
+//?}

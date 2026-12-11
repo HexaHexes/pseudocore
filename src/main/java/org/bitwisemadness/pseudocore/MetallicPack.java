@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore;
 
 import net.minecraft.network.chat.Component;
@@ -56,3 +57,4 @@ public final class MetallicPack {
                 Pack.Position.TOP);
     }
 }
+//?}

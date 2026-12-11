@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -51,3 +52,4 @@ class PseudocoreCostsTest {
         assertEquals(8L, CaptureCostMath.xpCost(1.5D, 5.0D, 0));
     }
 }
+//?}

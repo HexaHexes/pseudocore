@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.registry;
 
 import net.minecraft.world.level.GameRules;
@@ -56,3 +57,4 @@ public final class ModGameRules {
                 && level.getGameRules().getBoolean(DRAGON_HORN_OWNERSHIP_TRANSFER);
     }
 }
+//?}

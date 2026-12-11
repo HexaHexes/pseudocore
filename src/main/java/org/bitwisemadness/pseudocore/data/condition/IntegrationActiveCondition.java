@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.data.condition;
 
 import com.mojang.serialization.MapCodec;
@@ -54,3 +55,4 @@ public final class IntegrationActiveCondition implements ICondition {
         return "pseudocore:" + name;
     }
 }
+//?}

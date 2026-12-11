@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.mixin;
 
 import com.iafenvoy.iceandfire.item.DragonHornItem;
@@ -51,3 +52,4 @@ public abstract class ItemStackRarityMixin {
         return stack.getOrDefault(type, fallback);
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.item.recipe;
 
 import com.mojang.serialization.Codec;
@@ -156,3 +157,4 @@ public final class CoreUpgradeRecipe extends ShapedRecipe {
         }
     }
 }
+//?}

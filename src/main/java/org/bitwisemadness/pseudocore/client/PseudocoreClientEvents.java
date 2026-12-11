@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.client;
 
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -71,3 +72,4 @@ public final class PseudocoreClientEvents {
         });
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.data;
 
 import java.util.List;
@@ -68,3 +69,4 @@ public final class PseudocoreItemTagsProvider extends ItemTagsProvider {
         }
     }
 }
+//?}

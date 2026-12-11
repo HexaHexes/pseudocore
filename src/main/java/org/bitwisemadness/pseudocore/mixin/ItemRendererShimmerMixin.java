@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
@@ -94,3 +95,4 @@ public abstract class ItemRendererShimmerMixin {
         return total;
     }
 }
+//?}

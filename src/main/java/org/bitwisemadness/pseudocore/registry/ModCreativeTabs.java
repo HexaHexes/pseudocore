@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.registry;
 
 import net.minecraft.core.registries.Registries;
@@ -36,3 +37,4 @@ public final class ModCreativeTabs {
     private ModCreativeTabs() {
     }
 }
+//?}

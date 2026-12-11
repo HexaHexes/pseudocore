@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -175,3 +176,4 @@ class AbilityCoreBridgeTest {
                 "the test classpath carries a core new enough for the seam");
     }
 }
+//?}

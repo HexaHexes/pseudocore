@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -15,3 +16,4 @@ class PseudocoreTest {
                 "MOD_ID must be a plain lowercase identifier, got: " + Pseudocore.MOD_ID);
     }
 }
+//?}

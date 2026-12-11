@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.config;
 
 import java.util.Collections;
@@ -781,3 +782,4 @@ public final class PseudocoreConfig {
         }
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.client;
 
 import com.mojang.blaze3d.platform.NativeImage;
@@ -279,3 +280,4 @@ public final class MobGlint {
         }
     }
 }
+//?}

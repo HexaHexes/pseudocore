@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
@@ -74,3 +75,4 @@ class MetallicPackTest {
         return header;
     }
 }
+//?}

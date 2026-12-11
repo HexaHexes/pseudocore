@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore;
 
 import net.neoforged.bus.api.IEventBus;
@@ -46,3 +47,4 @@ public final class Pseudocore {
         event.enqueueWork(ModGameRules::register);
     }
 }
+//?}

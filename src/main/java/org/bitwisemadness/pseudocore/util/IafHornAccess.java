@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.util;
 
 import com.iafenvoy.iceandfire.config.IafCommonConfig;
@@ -279,3 +280,4 @@ public final class IafHornAccess {
                 ModList.get().isLoaded(GROWTH_ADDON_MOD_ID));
     }
 }
+//?}

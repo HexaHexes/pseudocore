@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.data;
 
 import net.minecraft.network.chat.Component;
@@ -71,3 +72,4 @@ public final class PseudocoreDataProviders {
         }
     }
 }
+//?}
