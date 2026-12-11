@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.data;
 
 import java.util.concurrent.CompletableFuture;
@@ -62,3 +63,4 @@ public final class PseudocoreEnchantmentTagProvider extends TagsProvider<Enchant
         }
     }
 }
+//?}

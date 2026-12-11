@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.registry;
 
 import java.util.ArrayList;
@@ -186,3 +187,4 @@ public final class ModItems {
     public static void register() {
     }
 }
+//?}

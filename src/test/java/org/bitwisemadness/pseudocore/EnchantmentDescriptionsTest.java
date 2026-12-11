@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -66,3 +67,4 @@ class EnchantmentDescriptionsTest {
                         + "and passes no format argument (#165)");
     }
 }
+//?}

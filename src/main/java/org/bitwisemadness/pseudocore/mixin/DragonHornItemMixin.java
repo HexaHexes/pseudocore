@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.mixin;
 
 import com.iafenvoy.iceandfire.item.component.DragonHornComponent;
@@ -241,3 +242,4 @@ public abstract class DragonHornItemMixin {
         cir.cancel();
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -117,3 +118,4 @@ class ModelCoverageTest {
                 where + " points at a texture missing from the repo: " + texture);
     }
 }
+//?}

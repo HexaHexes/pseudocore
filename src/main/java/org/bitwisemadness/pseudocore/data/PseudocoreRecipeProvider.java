@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.data;
 
 import java.util.LinkedHashMap;
@@ -360,3 +361,4 @@ public final class PseudocoreRecipeProvider extends RecipeProvider {
                                 + "is missing from the dev runtime classpath"));
     }
 }
+//?}

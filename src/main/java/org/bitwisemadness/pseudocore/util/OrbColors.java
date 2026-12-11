@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.util;
 
 import java.util.Map;
@@ -183,3 +184,4 @@ public final class OrbColors {
         return (ri << 16) | (gi << 8) | bi;
     }
 }
+//?}

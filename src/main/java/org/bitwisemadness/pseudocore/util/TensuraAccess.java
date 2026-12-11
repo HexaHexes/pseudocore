@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.util;
 
 import io.github.manasmods.manascore.storage.api.StorageHolder;
@@ -175,3 +176,4 @@ final class TensuraAccess {
         return null;
     }
 }
+//?}

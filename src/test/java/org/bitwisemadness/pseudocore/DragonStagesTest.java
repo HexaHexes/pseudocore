@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -74,3 +75,4 @@ class DragonStagesTest {
         assertEquals(2, DragonStages.stageFor(800, 4096, true), "the stretched stage-2 band lands on day 800");
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.item;
 
 import java.util.List;
@@ -429,3 +430,4 @@ public class PseudocoreItem extends Item {
         TooltipHelper.addPaymentLine(tooltip, stack, context.registries());
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.util;
 
 import java.util.Optional;
@@ -180,3 +181,4 @@ public final class TensuraBridge {
         }
     }
 }
+//?}

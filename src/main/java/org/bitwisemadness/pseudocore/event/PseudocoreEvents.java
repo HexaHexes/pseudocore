@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.event;
 
 import net.minecraft.world.InteractionResult;
@@ -78,3 +79,4 @@ public final class PseudocoreEvents {
                 && ModItems.DRAGON_TIERS.stream().anyMatch(tier -> tier.get() == stack.getItem());
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.util;
 
 import java.util.List;
@@ -217,3 +218,4 @@ public final class AbilityCoreBridge {
         return slot < inventory.getContainerSize() ? inventory.getItem(slot) : ItemStack.EMPTY;
     }
 }
+//?}

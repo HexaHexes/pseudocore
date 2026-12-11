@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.event;
 
 import net.minecraft.network.chat.Component;
@@ -67,3 +68,4 @@ public final class PseudocorePackEvents {
                 Pack.Position.TOP);
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.util;
 
 import java.text.NumberFormat;
@@ -440,3 +441,4 @@ public final class TooltipHelper {
         return 0.0F;
     }
 }
+//?}

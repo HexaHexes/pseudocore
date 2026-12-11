@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.registry;
 
 import com.mojang.serialization.MapCodec;
@@ -61,3 +62,4 @@ public final class ModConditions {
         return modList != null && modList.isLoaded(modId);
     }
 }
+//?}

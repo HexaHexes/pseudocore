@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.mixin;
 
 import java.util.List;
@@ -94,3 +95,4 @@ public final class IafMixinPlugin implements IMixinConfigPlugin {
     public void postApply(String targetClassName, ClassNode targetClass, String targetClassName2, IMixinInfo mixinInfo) {
     }
 }
+//?}

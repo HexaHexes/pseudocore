@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.util;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -85,3 +86,4 @@ class PaymentRoutingTest {
                 "an unknown curve name degrades to linear, never refuses a capture");
     }
 }
+//?}

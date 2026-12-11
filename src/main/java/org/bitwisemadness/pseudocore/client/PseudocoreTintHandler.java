@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.client;
 
 import java.util.Map;
@@ -140,3 +141,4 @@ public final class PseudocoreTintHandler {
         return 0xFFFFFFFF;
     };
 }
+//?}

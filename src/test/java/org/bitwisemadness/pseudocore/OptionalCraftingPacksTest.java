@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -104,3 +105,4 @@ class OptionalCraftingPacksTest {
         }
     }
 }
+//?}

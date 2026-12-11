@@ -1,3 +1,4 @@
+//? if !fabric {
 package org.bitwisemadness.pseudocore.registry;
 
 import java.util.List;
@@ -110,3 +111,4 @@ public final class ModEnchantments {
                 ResourceLocation.fromNamespaceAndPath(Pseudocore.MOD_ID, path));
     }
 }
+//?}
