@@ -56,6 +56,15 @@ public final class ModDataComponents {
                     .persistent(ContainedMobComponent.CODEC)
                     .networkSynchronized(ContainedMobComponent.STREAM_CODEC)
                     .build());
+
+    public static void register() {
+        // Forces the Holder's static init, which registers the type into the
+        // vanilla registry before it freezes - the fabric-timed counterpart
+        // of the mod-bus wiring.
+        if (CONTAINED_MOB.get() == null) {
+            throw new IllegalStateException("contained_mob did not register");
+        }
+    }
     *///?}
 
     private ModDataComponents() {
