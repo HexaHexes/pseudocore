@@ -1,4 +1,3 @@
-//? if !fabric {
 package org.bitwisemadness.pseudocore.registry;
 
 import java.util.List;
@@ -11,7 +10,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import org.bitwisemadness.pseudocore.Pseudocore;
+import org.bitwisemadness.pseudocore.PseudocoreConstants;
 
 /**
  * The eight enchantments of the #159 family plus the payment switch, by key,
@@ -56,7 +55,7 @@ public final class ModEnchantments {
 
     /** Every core of every line: beast, dragon and dragonsteel. */
     public static final TagKey<Item> CORES = TagKey.create(Registries.ITEM,
-            ResourceLocation.fromNamespaceAndPath(Pseudocore.MOD_ID, "pseudocore_cores"));
+            ResourceLocation.fromNamespaceAndPath(PseudocoreConstants.MOD_ID, "pseudocore_cores"));
 
     /**
      * The beast line's cores, Hunter's Boon's {@code supported_items}: a
@@ -65,7 +64,7 @@ public final class ModEnchantments {
      * the enchantment would be a no-op there and is refused at the anvil.
      */
     public static final TagKey<Item> BEAST_CORES = TagKey.create(Registries.ITEM,
-            ResourceLocation.fromNamespaceAndPath(Pseudocore.MOD_ID, "beast_cores"));
+            ResourceLocation.fromNamespaceAndPath(PseudocoreConstants.MOD_ID, "beast_cores"));
 
     /**
      * All eight keys, in description-guard order. The three payment switches
@@ -108,7 +107,6 @@ public final class ModEnchantments {
 
     private static ResourceKey<Enchantment> key(String path) {
         return ResourceKey.create(Registries.ENCHANTMENT,
-                ResourceLocation.fromNamespaceAndPath(Pseudocore.MOD_ID, path));
+                ResourceLocation.fromNamespaceAndPath(PseudocoreConstants.MOD_ID, path));
     }
 }
-//?}

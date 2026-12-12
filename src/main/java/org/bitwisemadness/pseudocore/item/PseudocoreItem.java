@@ -1,8 +1,9 @@
-//? if !fabric {
 package org.bitwisemadness.pseudocore.item;
 
+//? if neoforge {
 import java.util.List;
 import java.util.Optional;
+//?}
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
@@ -21,7 +22,9 @@ import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+//? if neoforge {
 import net.minecraft.world.item.TooltipFlag;
+//?}
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.phys.Vec3;
 import org.bitwisemadness.pseudocore.config.PseudocoreConfig;
@@ -30,9 +33,11 @@ import org.bitwisemadness.pseudocore.registry.ModDataComponents;
 import org.bitwisemadness.pseudocore.registry.ModEnchantments;
 import org.bitwisemadness.pseudocore.registry.ModGameRules;
 import org.bitwisemadness.pseudocore.util.EntityDataHelper;
+//? if neoforge {
 import org.bitwisemadness.pseudocore.util.PseudocoreCosts;
 import org.bitwisemadness.pseudocore.util.TensuraBridge;
 import org.bitwisemadness.pseudocore.util.TooltipHelper;
+//?}
 
 /**
  * The Pseudocore: captures any mob with its full NBT and releases it later.
@@ -116,6 +121,7 @@ public class PseudocoreItem extends Item {
         }
 
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType());
+        //? if neoforge {
         if (PseudocoreConfig.COMMON.isBlacklisted(id)) {
             // getDescription() is Component.translatable of the entity's own
             // description id, so the client resolves the name against whichever
@@ -125,6 +131,9 @@ public class PseudocoreItem extends Item {
             return refuse(player, Component.translatable("pseudocore.message.too_powerful",
                     target.getType().getDescription(), stack.getHoverName()));
         }
+        //?}
+        // The fabric branch: the blacklist rides the server-config layer and
+        // the integrations 2c wires (the fabric accessor lands with them).
 
         // Per-tier capture limits - server-side like the blacklist, since they
         // read the SERVER config. An item outside the twelve tiers resolves to
@@ -143,6 +152,7 @@ public class PseudocoreItem extends Item {
         if (!limits.allowTamedMobs() && isVanillaTamed(target)) {
             return refuse(player, Component.translatable("pseudocore.message.tamed"));
         }
+        //? if neoforge {
         if (!limits.allowTensuraNamed() && TensuraBridge.isNamed(target)) {
             return refuse(player, Component.translatable("pseudocore.message.named"));
         }
@@ -156,6 +166,9 @@ public class PseudocoreItem extends Item {
                         target.getType().getDescription(), stack.getHoverName()));
             }
         }
+        //?}
+        // The fabric branch: the named and EP axes ride the Tensura
+        // integration (Phase 2c) - the standalone capture enforces vanilla.
 
         CompoundTag data = EntityDataHelper.saveWithoutId(target);
         UUID uuid = target.getUUID();
@@ -164,10 +177,28 @@ public class PseudocoreItem extends Item {
         // discounted by core_efficiency. Charged before anything is stored, so
         // a refusal stores nothing and takes nothing.
         if (player instanceof ServerPlayer serverPlayer) {
+            //? if neoforge {
             var costRefusal = PseudocoreCosts.charge(serverPlayer, target, stack);
             if (costRefusal.isPresent()) {
                 return refuse(player, costRefusal.get());
             }
+            //?} else {
+            /*
+            // The standalone XP wallet: the same CaptureCostMath backend
+            // PseudocoreCosts uses, charging whole XP points with the
+            // core_efficiency discount, without the EP/MP pools (Phase 2c).
+            int reduction = ModEnchantments.levelOf(player.level().registryAccess(),
+                    stack, ModEnchantments.CORE_EFFICIENCY);
+            long cost = org.bitwisemadness.pseudocore.util.CaptureCostMath.xpCost(
+                    target.getMaxHealth(),
+                    org.bitwisemadness.pseudocore.util.CaptureCostMath.DEFAULT_XP_PER_MOB_HP,
+                    reduction);
+            if (serverPlayer.totalExperience < cost) {
+                return refuse(player, Component.translatable(
+                        "pseudocore.message.insufficient_xp", cost));
+            }
+            serverPlayer.giveExperiencePoints((int) -cost);
+            *///?}
         }
 
         stack.set(ModDataComponents.CONTAINED_MOB.get(),
@@ -210,8 +241,12 @@ public class PseudocoreItem extends Item {
         if (typeId == null || BuiltInRegistries.ENTITY_TYPE.getOptional(typeId).isEmpty()) {
             return Component.translatable("pseudocore.message.already_full_generic");
         }
+        //? if neoforge {
         return Component.translatable("pseudocore.message.already_full",
                 stack.getHoverName(), TooltipHelper.raceDisplay(typeId, data));
+        //?} else {
+        /*return Component.translatable("pseudocore.message.already_full_generic");
+        *///?}
     }
 
     private static InteractionResult refuse(Player player, Component reason) {
@@ -239,12 +274,14 @@ public class PseudocoreItem extends Item {
         }
 
         // Tensura ownership - its owner is authoritative when present.
+        //? if neoforge {
         if (TensuraBridge.isLoaded()) {
             Optional<UUID> tensuraOwner = TensuraBridge.readOwner(target);
             if (tensuraOwner.isPresent() && !tensuraOwner.get().equals(player.getUUID())) {
                 return false;
             }
         }
+        //?}
 
         return true;
     }
@@ -273,7 +310,11 @@ public class PseudocoreItem extends Item {
         if (isVanillaTamed(target)) {
             return true;
         }
+        //? if neoforge {
         return TensuraBridge.isLoaded() && TensuraBridge.readOwner(target).isPresent();
+        //?} else {
+        /*return false;
+        *///?}
     }
 
     // ------------------------------------------------------------------
@@ -375,9 +416,11 @@ public class PseudocoreItem extends Item {
             }
             // The one integration point for release observers (the Curios addon
             // stamps its core-to-mob linkage here rather than mixing into us).
+            //? if neoforge {
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
                     new org.bitwisemadness.pseudocore.event.PseudocoreReleaseEvent(
                             stack, entity, level, pos, releaser));
+            //?}
             return true;
         }
         return false;
@@ -395,9 +438,11 @@ public class PseudocoreItem extends Item {
     private static void transferOwnership(LivingEntity entity, Player player) {
         UUID newOwner = player.getUUID();
 
+        //? if neoforge {
         if (TensuraBridge.isLoaded()) {
             TensuraBridge.transferOwnership(entity, newOwner);
         }
+        //?}
 
         if (entity instanceof TamableAnimal tamable) {
             tamable.setOwnerUUID(newOwner);
@@ -412,6 +457,7 @@ public class PseudocoreItem extends Item {
     // Tooltip
     // ------------------------------------------------------------------
 
+    //? if neoforge {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
@@ -429,5 +475,5 @@ public class PseudocoreItem extends Item {
         TooltipHelper.addLines(tooltip, comp.entityType(), comp.entityData(), context.registries());
         TooltipHelper.addPaymentLine(tooltip, stack, context.registries());
     }
+    //?}
 }
-//?}

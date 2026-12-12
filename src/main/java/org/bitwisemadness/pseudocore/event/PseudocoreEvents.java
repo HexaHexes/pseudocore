@@ -1,4 +1,4 @@
-//? if !fabric {
+//? if neoforge {
 package org.bitwisemadness.pseudocore.event;
 
 import net.minecraft.world.InteractionResult;
@@ -79,4 +79,46 @@ public final class PseudocoreEvents {
                 && ModItems.DRAGON_TIERS.stream().anyMatch(tier -> tier.get() == stack.getItem());
     }
 }
-//?}
+//?} else {
+/*
+package org.bitwisemadness.pseudocore.event;
+
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import org.bitwisemadness.pseudocore.item.PseudocoreItem;
+
+/^*
+ * Wiring for capture on fabric: UseEntityCallback, which fires before the
+ * mob's own interaction is consulted - the same pre-interaction timing
+ * the neoforge hook provides, so a rideable or tamable mob cannot claim
+ * the click before the tier gates run.
+ *
+ * <p>The hook runs on both sides, but only the server captures: a consumed
+ * client result would stop the interact packet from ever reaching the
+ * server, so the client passes the click through and the server-side
+ * refusal - an actionbar message plus PASS - plays out from there. The
+ * cost is the client-side prediction: a refused capture can still start
+ * the mob's own interaction locally before the server unwinds it. The
+ * dragon dispatch follows the IaF fabric integration (Phase 2c).</p>
+ ^/
+public final class PseudocoreEvents {
+
+    private PseudocoreEvents() {
+    }
+
+    /^* Called from the fabric entrypoint. ^/
+    public static void register() {
+        UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
+            if (world.isClientSide() || !(entity instanceof LivingEntity target)) {
+                return InteractionResult.PASS;
+            }
+            net.minecraft.world.item.ItemStack stack = player.getItemInHand(hand);
+            if (!(stack.getItem() instanceof PseudocoreItem)) {
+                return InteractionResult.PASS;
+            }
+            return PseudocoreItem.tryCapture(player, target, stack);
+        });
+    }
+}
+*///?}

@@ -3,14 +3,18 @@
 
 import com.mojang.logging.LogUtils;
 import net.fabricmc.api.ModInitializer;
+import org.bitwisemadness.pseudocore.event.PseudocoreEvents;
+import org.bitwisemadness.pseudocore.registry.ModDataComponents;
+import org.bitwisemadness.pseudocore.registry.ModGameRules;
+import org.bitwisemadness.pseudocore.registry.ModItems;
 import org.slf4j.Logger;
 
 /^*
- * The fabric entrypoint. Phase 1 ships the loader presence: the
- * loader-neutral surface compiles on this node under the //? if !fabric
- * gate. The registry, the items, the data components, the recipes, the
- * mixins and the integration fabric branches land in the following
- * phases, each its own PR - so this hook wires nothing yet.
+ * The fabric entrypoint. Phase 2b wires the capture/release loop's
+ * loader-neutral surface: the data component and the vanilla metal tiers
+ * register straight into the vanilla registries, the gamerules register
+ * through the vanilla API, and the capture hooks through UseEntityCallback.
+ * The Tensura/GE/IaF integrations and the dragon line land in Phase 2c+.
  ^/
 public final class PseudocoreFabric implements ModInitializer {
 
@@ -18,7 +22,11 @@ public final class PseudocoreFabric implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("Pseudocore (fabric) initialized - Phase 1: the loader-neutral surface");
+        ModDataComponents.register();
+        ModGameRules.register();
+        ModItems.register();
+        PseudocoreEvents.register();
+        LOGGER.info("Pseudocore (fabric) initialized - Phase 2b: the capture/release loop");
     }
 }
 
