@@ -37,9 +37,13 @@ stonecutter parameters {
 // (import order is per-branch in a conditioned file) is recorded on
 // neoforge-mod-template#132 for the template; Checkstyle and SpotBugs still
 // cover the excluded files, and the whitespace steps trade away for them.
+// Resolved EAGERLY into a plain file set: the lazy FileTree filter does not
+// survive the configuration cache's serialization on CI, and the exclusion
+// silently reverts to nothing (observed on pseudocore#205 - the local run
+// excluded the file, the CI run flagged it).
 val conditionedSources = rootProject.fileTree("src").matching {
     include("**/*.java")
-}.filter { it.readText().contains("//?") }
+}.filter { it.readText().contains("//?") }.files
 
 // Root-project Spotless: the formatting gate (see the plugins block above for
 // why it lives here and not on the nodes). Kept out of Gradle `check` by
