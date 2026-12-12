@@ -6,6 +6,7 @@
   "description": "${mod_description}",
   "license": "${mod_license}",
   "environment": "*",
+  "accessWidener": "pseudocore.accesswidener",
   "entrypoints": {
     "main": ["org.bitwisemadness.pseudocore.fabric.PseudocoreFabric"]
   },

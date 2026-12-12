@@ -33,6 +33,9 @@ java {
 // No dev runs and no datagen on this node yet: the datagen gate and the
 // run configs are loader-native (the neoforge node runs them).
 loom {
+    // The gamerule registration API is private in vanilla; neoforge widens it
+    // with its own ATs, fabric needs this declared per node.
+    accessWidenerPath = project.file('pseudocore.accesswidener')
 }
 
 // Expand the ${...} placeholders in src/main/templates/fabric (the
@@ -57,6 +60,16 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     into layout.buildDirectory.dir('generated/sources/modMetadata')
 }
 sourceSets.main.resources.srcDir generateModMetadata
+
+// The access widener ships at the jar root (the fabric.mod.json reference
+// resolves against the jar contents; loom remaps it to intermediary inside
+// the final jar). Staged from the node dir so it does not ride the shared
+// resources into the neoforge jar.
+def stageAccessWidener = tasks.register('stageAccessWidener', Copy) {
+    from project.file('pseudocore.accesswidener')
+    into layout.buildDirectory.dir('generated/accessWidener')
+}
+sourceSets.main.resources.srcDir(stageAccessWidener)
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'

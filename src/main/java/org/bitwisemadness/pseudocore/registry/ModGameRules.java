@@ -1,4 +1,3 @@
-//? if !fabric {
 package org.bitwisemadness.pseudocore.registry;
 
 import net.minecraft.world.level.GameRules;
@@ -12,9 +11,9 @@ import net.minecraft.world.level.GameRules;
  * was stolen or bought cannot re-home someone else's pet. A server admin has
  * to explicitly opt in with {@code /gamerule} before any ownership moves.</p>
  *
- * <p>Registration must happen inside {@code FMLCommonSetupEvent#enqueueWork}
- * because {@link GameRules#register} mutates a static map that vanilla reads
- * during game construction.</p>
+ * <p>Registration must happen from the entrypoint's common setup because
+ * {@link GameRules#register} mutates a static map that vanilla reads during
+ * game construction.</p>
  */
 public final class ModGameRules {
 
@@ -35,7 +34,7 @@ public final class ModGameRules {
     private ModGameRules() {
     }
 
-    /** Called from {@code FMLCommonSetupEvent#enqueueWork}. */
+    /** Called from the entrypoint's common setup. */
     public static void register() {
         PSEUDOCORE_OWNERSHIP_TRANSFER = GameRules.register(
                 "pseudocoreOwnershipTransfer", GameRules.Category.PLAYER,
@@ -57,4 +56,3 @@ public final class ModGameRules {
                 && level.getGameRules().getBoolean(DRAGON_HORN_OWNERSHIP_TRANSFER);
     }
 }
-//?}
