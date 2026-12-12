@@ -1,4 +1,4 @@
-//? if !fabric {
+//? if neoforge {
 package org.bitwisemadness.pseudocore.registry;
 
 import java.util.ArrayList;
@@ -187,4 +187,91 @@ public final class ModItems {
     public static void register() {
     }
 }
-//?}
+//?} else {
+/*
+package org.bitwisemadness.pseudocore.registry;
+
+import java.util.List;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import org.bitwisemadness.pseudocore.item.PseudocoreItem;
+
+/^*
+ * The beast line on fabric: the vanilla metal tiers, registered directly
+ * into the vanilla registry. Silver and the Tensura metal tiers follow
+ * their mods' fabric integrations (Phase 2c), and the dragon line follows
+ * the IaF fabric integration - on this loader those install sets are not
+ * part of the Phase 2b surface.
+ ^/
+public final class ModItems {
+
+    public static final Ref<PseudocoreItem> COPPER_PSEUDOCORE = register("copper_pseudocore");
+    public static final Ref<PseudocoreItem> IRON_PSEUDOCORE = register("iron_pseudocore");
+    public static final Ref<PseudocoreItem> GOLD_PSEUDOCORE = register("gold_pseudocore");
+    public static final Ref<PseudocoreItem> NETHERITE_PSEUDOCORE = register("netherite_pseudocore");
+
+    private static final List<Ref<PseudocoreItem>> TIERS =
+            List.of(COPPER_PSEUDOCORE, IRON_PSEUDOCORE, GOLD_PSEUDOCORE, NETHERITE_PSEUDOCORE);
+
+    private ModItems() {
+    }
+
+    /^* The items of every registered tier. ^/
+    public static List<Item> all() {
+        List<Item> items = new java.util.ArrayList<>(TIERS.size());
+        for (Ref<PseudocoreItem> tier : TIERS) {
+            items.add(tier.get());
+        }
+        return items;
+    }
+
+    /^* Whether the silver tier exists in this environment. ^/
+    public static boolean silverAvailable() {
+        return false;
+    }
+
+    /^* Whether the Tensura metal tiers exist in this environment. ^/
+    public static boolean tensuraTiersAvailable() {
+        return false;
+    }
+
+    /^* Whether the dragon tiers exist in this environment. ^/
+    public static boolean dragonTiersAvailable() {
+        return false;
+    }
+
+    private static Ref<PseudocoreItem> register(String name) {
+        return new Ref<>(name, new PseudocoreItem(
+                new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    }
+
+    /^*
+     * The holder shape mirrors the neoforge DeferredItem's get(), so the
+     * consumers' calls read the same on both loaders.
+     ^/
+    public static final class Ref<T extends Item> {
+        private final T item;
+
+        private Ref(String name, T item) {
+            this.item = net.minecraft.core.Registry.register(
+                    BuiltInRegistries.ITEM,
+                    ResourceLocation.fromNamespaceAndPath("pseudocore", name), item);
+        }
+
+        public T get() {
+            return item;
+        }
+    }
+
+    public static void register() {
+        // Referencing the tiers forces their static init, which registers
+        // them into the vanilla registry - the fabric-timed counterpart of
+        // the DeferredRegister's mod-bus wiring.
+        if (TIERS.isEmpty()) {
+            throw new IllegalStateException("no pseudocore tiers registered");
+        }
+    }
+}
+*///?}
