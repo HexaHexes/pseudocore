@@ -30,6 +30,21 @@ stonecutter parameters {
     constants.match(current.project.substringAfterLast('-'), "neoforge", "forge", "fabric")
 }
 
+// Files carrying versioned comments are excluded. Spotless's importOrder
+// step re-sorts contiguous import statements and drops the directive lines
+// interleaved between conditioned imports - its proposed "fix" deletes the
+// conditioning (observed on CI, ability-hotbar #245). The structural conflict
+// (import order is per-branch in a conditioned file) is recorded on
+// neoforge-mod-template#132 for the template; Checkstyle and SpotBugs still
+// cover the excluded files, and the whitespace steps trade away for them.
+// Resolved EAGERLY into a plain file set: the lazy FileTree filter does not
+// survive the configuration cache's serialization on CI, and the exclusion
+// silently reverts to nothing (observed on pseudocore#205 - the local run
+// excluded the file, the CI run flagged it).
+val conditionedSources = rootProject.fileTree("src").matching {
+    include("**/*.java")
+}.filter { it.readText().contains("//?") }.files
+
 // Root-project Spotless: the formatting gate (see the plugins block above for
 // why it lives here and not on the nodes). Kept out of Gradle `check` by
 // design - the static CI job is the style gate; the junit job's build stays
@@ -43,6 +58,7 @@ spotless {
         // Minimal profile only: no formatter, so no repo-wide rewrites.
         // Trailing whitespace, final newline, deterministic import order.
         target("src/*/java/**/*.java")
+        targetExclude(conditionedSources)
         trimTrailingWhitespace()
         endWithNewline()
         importOrder()

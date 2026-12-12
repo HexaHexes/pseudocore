@@ -1,32 +1,44 @@
-//? if !fabric {
 package org.bitwisemadness.pseudocore.config;
 
-import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+//? if neoforge {
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Optional;
+//?}
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
+//? if neoforge {
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
+//?}
 import org.bitwisemadness.pseudocore.util.ScalingCurves;
 
 /**
  * Mod config, split by where the value has to be readable.
  *
- * <p>{@link #COMMON_SPEC} is the server config ({@code pseudocore-server.toml}):
+ * <p>On NeoForge the values back onto {@link ModConfigSpec} specs registered
+ * through the mod container ({@code pseudocore-server.toml},
+ * {@code pseudocore-common.toml}, {@code pseudocore-client.toml}). On Fabric
+ * the same accessors read the shipped defaults straight out of the tier
+ * records below - the TOML override layer lands in Phase 2b - so every
+ * getter's answer is identical on both loaders until a pack edits a file.</p>
+ *
+ * <p>The three value groups on NeoForge:</p>
+ *
+ * <p>{@code COMMON} is the server config ({@code pseudocore-server.toml}):
  * per-world gameplay tuning - the entity blacklist and the per-tier capture
  * limits.</p>
  *
- * <p>{@link #INTEGRATIONS_SPEC} is a common config
- * ({@code pseudocore-common.toml}) holding the integration switches. It is
- * deliberately <b>not</b> in the server config: datapack conditions are
- * evaluated while the world's data packs load, which happens before the server -
- * and therefore the server config - exists. A common config is read during mod
- * construction, so conditions, mixins and tooltips can all consult it.</p>
+ * <p>{@code INTEGRATIONS} is a common config ({@code pseudocore-common.toml})
+ * holding the integration switches. It is deliberately <b>not</b> in the
+ * server config: datapack conditions are evaluated while the world's data
+ * packs load, which happens before the server - and therefore the server
+ * config - exists. A common config is read during mod construction, so
+ * conditions, mixins and tooltips can all consult it.</p>
  */
 public final class PseudocoreConfig {
 
@@ -120,6 +132,7 @@ public final class PseudocoreConfig {
             "warriors_aura", "wizards_magicules", "pranas_breath", "gourmets_hunger",
             "experienceds_teachings");
 
+    //? if neoforge {
     public static final Common COMMON;
     public static final ModConfigSpec COMMON_SPEC;
 
@@ -144,10 +157,12 @@ public final class PseudocoreConfig {
         CLIENT = clientPair.getLeft();
         CLIENT_SPEC = clientPair.getRight();
     }
+    //?}
 
     private PseudocoreConfig() {
     }
 
+    //? if neoforge {
     /**
      * Whether another mod's integration is switched on, failing <b>open</b> when
      * the config has not been read yet.
@@ -163,6 +178,7 @@ public final class PseudocoreConfig {
             return true;
         }
     }
+    //?}
 
     /**
      * The XP fallback's per-HP multiplier (#159): without Tensura a
@@ -171,11 +187,17 @@ public final class PseudocoreConfig {
      * accessor, so a pre-load read never invents a cost.
      */
     public static int captureCostXpPerMobHp() {
+        //? if neoforge {
         try {
             return COMMON.captureCostXpPerMobHp.get();
         } catch (IllegalStateException notLoadedYet) {
             return org.bitwisemadness.pseudocore.util.PseudocoreCosts.DEFAULT_XP_PER_MOB_HP;
         }
+        //?} else {
+        /*// The fabric defaults layer reads the shipped constant; the TOML
+        // overrides land in Phase 2b.
+        return org.bitwisemadness.pseudocore.util.CaptureCostMath.DEFAULT_XP_PER_MOB_HP;
+*///?}
     }
 
     /**
@@ -185,11 +207,15 @@ public final class PseudocoreConfig {
      * a price.
      */
     public static double paymentCurveReference() {
+        //? if neoforge {
         try {
             return COMMON.captureCostCurveReference.get();
         } catch (IllegalStateException notLoadedYet) {
             return ScalingCurves.DEFAULT_REFERENCE;
         }
+        //?} else {
+        /*return ScalingCurves.DEFAULT_REFERENCE;
+*///?}
     }
 
     /**
@@ -199,22 +225,36 @@ public final class PseudocoreConfig {
      * site - a typo must never refuse a capture.
      */
     public static String paymentCurve(String enchantmentPath) {
+        //? if neoforge {
         try {
             var value = COMMON.paymentCurves.get(enchantmentPath);
             return value == null ? ScalingCurves.LINEAR : value.get();
         } catch (IllegalStateException notLoadedYet) {
             return ScalingCurves.LINEAR;
         }
+        //?} else {
+        /*return ScalingCurves.LINEAR;
+*///?}
     }
 
     /** True when Tensura's integration is switched on. */
     public static boolean tensuraIntegrationEnabled() {
+        //? if neoforge {
         return integrationEnabled(INTEGRATIONS.tensuraEnabled);
+        //?} else {
+        /*// Fail-open, and mod-absence-gated again at the bridge: on fabric the
+        // Tensura integration's fabric branches are Phase 2c.
+        return true;
+*///?}
     }
 
     /** True when Ice and Fire CE's integration is switched on. */
     public static boolean iceAndFireIntegrationEnabled() {
+        //? if neoforge {
         return integrationEnabled(INTEGRATIONS.iceAndFireEnabled);
+        //?} else {
+        /*return true;
+*///?}
     }
 
     /**
@@ -228,7 +268,11 @@ public final class PseudocoreConfig {
      * is the gated behaviour, matching Tensura Jade's own toggle.</p>
      */
     public static boolean respectAnalysisGatingEnabled() {
+        //? if neoforge {
         return integrationEnabled(INTEGRATIONS.respectAnalysisGating);
+        //?} else {
+        /*return true;
+*///?}
     }
 
     /**
@@ -241,11 +285,16 @@ public final class PseudocoreConfig {
      * rejected (an older file, a hand edit) also reads as {@code element}.</p>
      */
     public static boolean dragonTintVariantMode() {
+        //? if neoforge {
         try {
             return CLIENT.dragonTintMode.get().equalsIgnoreCase("variant");
         } catch (RuntimeException configNotLoadedOrInvalid) {
             return false;
         }
+        //?} else {
+        /*// The 'element' default; the client tint handlers are Phase 2c.
+        return false;
+*///?}
     }
 
     /**
@@ -254,7 +303,11 @@ public final class PseudocoreConfig {
      * unknown item never accidentally limits anything.
      */
     public static TierLimits tierLimits(Item item) {
+        //? if neoforge {
         return COMMON.limits(tierKey(item));
+        //?} else {
+        /*return defaultsLimits(tierKey(item));
+*///?}
     }
 
     /**
@@ -283,7 +336,11 @@ public final class PseudocoreConfig {
      * five dragon tiers get the permissive no-op limits.
      */
     public static DragonTierLimits dragonTierLimits(Item item) {
+        //? if neoforge {
         return COMMON.dragonTierLimits(dragonTierKey(item));
+        //?} else {
+        /*return defaultsDragonLimits(dragonTierKey(item));
+*///?}
     }
 
     /**
@@ -303,9 +360,14 @@ public final class PseudocoreConfig {
         } else {
             return "";
         }
+        //? if neoforge {
         return COMMON.dragonTier(key).isPresent() ? key : "";
+        //?} else {
+        /*return defaultsDragonTierPresent(key) ? key : "";
+*///?}
     }
 
+    //? if neoforge {
     /** The integration switches, in {@code pseudocore-common.toml}. */
     public static final class Integrations {
         public final ModConfigSpec.BooleanValue tensuraEnabled;
@@ -669,6 +731,39 @@ public final class PseudocoreConfig {
                             section.maxStage.get(), section.requiredElement.get());
         }
     }
+    //?} else {
+    /*// The fabric value layer: the code defaults, read straight out of the
+    // tier records (the builder defaults for the tamed/named gates). The
+    // TOML override layer lands in Phase 2b.
+
+    static TierLimits defaultsLimits(String key) {
+        for (Tier tier : TIERS) {
+            if (tier.key().equals(key)) {
+                return new TierLimits(tier.defaultMaxEP(), true, true);
+            }
+        }
+        return TierLimits.PERMISSIVE;
+    }
+
+    static DragonTierLimits defaultsDragonLimits(String key) {
+        for (DragonTier tier : DRAGON_TIERS) {
+            if (tier.key().equals(key)) {
+                return new DragonTierLimits(tier.defaultMaxEP(), true, true,
+                        tier.defaultMaxStage(), tier.defaultRequiredElement());
+            }
+        }
+        return DragonTierLimits.PERMISSIVE;
+    }
+
+    static boolean defaultsDragonTierPresent(String key) {
+        for (DragonTier tier : DRAGON_TIERS) {
+            if (tier.key().equals(key)) {
+                return true;
+            }
+        }
+        return false;
+    }
+*///?}
 
     /**
      * The capture limits one tier enforces, resolved from the config at read
@@ -702,6 +797,7 @@ public final class PseudocoreConfig {
         }
     }
 
+    //? if neoforge {
     /** The live config values of one tier's section. */
     public static final class TierSection {
         public final ModConfigSpec.DoubleValue maxEP;
@@ -715,6 +811,7 @@ public final class PseudocoreConfig {
             this.allowTensuraNamed = allowTensuraNamed;
         }
     }
+    //?}
 
     /** The capture limits one dragon tier enforces, resolved at read time. */
     public static final class DragonTierLimits {
@@ -763,6 +860,7 @@ public final class PseudocoreConfig {
         }
     }
 
+    //? if neoforge {
     /** The live config values of one dragon tier's section. */
     public static final class DragonTierSection {
         public final ModConfigSpec.DoubleValue maxEP;
@@ -781,5 +879,5 @@ public final class PseudocoreConfig {
             this.requiredElement = requiredElement;
         }
     }
+    //?}
 }
-//?}
