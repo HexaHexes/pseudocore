@@ -88,6 +88,10 @@ dependencies {
     minecraft "com.mojang:minecraft:${mc}"
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${property('deps.fabric_loader')}"
+    // UseEntityCallback lives in fabric-api's entity-events module; 0.116.19 is
+    // the endpoint of the 1.21.1 line (the same stable-endpoint discipline as
+    // the Loom pin).
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.116.19+1.21.1"
 
     testImplementation platform('org.junit:junit-bom:5.10.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'
