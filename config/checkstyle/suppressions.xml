@@ -8,8 +8,7 @@
     <suppress checks="RegexpMultiline" files="TierCaptureConfigGameTests.java" lines="230"/>
     <suppress checks="RegexpMultiline" files="TooltipGatingGameTests.java" lines="247"/>
     <suppress checks="RegexpMultiline" files="PseudocoreClientEvents.java" lines="41"/>
-    <suppress checks="RegexpMultiline" files="PseudocoreTintHandler.java" lines="108"/>
-    <suppress checks="RegexpMultiline" files="PseudocoreTintHandler.java" lines="120"/>
+    <suppress checks="RegexpMultiline" files="PseudocoreTintHandler.java" lines="118"/>
     <suppress checks="RegexpMultiline" files="PseudocoreEvents.java" lines="60"/>
     <suppress checks="RegexpMultiline" files="DragonPseudocoreItem.java" lines="60"/>
     <suppress checks="RegexpMultiline" files="DragonPseudocoreItem.java" lines="71"/>
