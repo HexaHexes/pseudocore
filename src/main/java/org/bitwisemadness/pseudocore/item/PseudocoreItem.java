@@ -420,7 +420,11 @@ public class PseudocoreItem extends Item {
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
                     new org.bitwisemadness.pseudocore.event.PseudocoreReleaseEvent(
                             stack, entity, level, pos, releaser));
-            //?}
+            //?} else {
+            /*org.bitwisemadness.pseudocore.event.PseudocoreReleaseEvent.EVENT.invoker().onRelease(
+                    new org.bitwisemadness.pseudocore.event.PseudocoreReleaseEvent(
+                            stack, entity, level, pos, releaser));
+            *///?}
             return true;
         }
         return false;
