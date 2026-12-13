@@ -1,4 +1,3 @@
-//? if !fabric {
 package org.bitwisemadness.pseudocore.util;
 
 import java.util.Map;
@@ -110,8 +109,15 @@ public final class OrbColors {
                     PseudocoreConfig.dragonTintVariantMode());
         }
 
+        //? if neoforge {
         VariantHelper.Variant variant = VariantHelper.variantOf(type, comp.entityData(),
                 TensuraBridge::isLoaded);
+        //?} else {
+        /*
+        VariantHelper.Variant variant = VariantHelper.variantOf(type, comp.entityData(),
+                () -> net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("tensura")
+                        && PseudocoreConfig.tensuraIntegrationEnabled());
+        *///?}
         if (variant != null) {
             String key = type.getPath() + ":" + variant.text().toLowerCase(java.util.Locale.ROOT);
             Integer curated = CURATED_ORB_COLORS.get(key);
@@ -184,4 +190,3 @@ public final class OrbColors {
         return (ri << 16) | (gi << 8) | bi;
     }
 }
-//?}

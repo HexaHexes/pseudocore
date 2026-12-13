@@ -8,7 +8,8 @@
   "environment": "*",
   "accessWidener": "pseudocore.accesswidener",
   "entrypoints": {
-    "main": ["org.bitwisemadness.pseudocore.fabric.PseudocoreFabric"]
+    "main": ["org.bitwisemadness.pseudocore.fabric.PseudocoreFabric"],
+    "client": ["org.bitwisemadness.pseudocore.fabric.PseudocoreClient"]
   },
   "depends": {
     "fabricloader": ">=${deps_fabric_loader}",

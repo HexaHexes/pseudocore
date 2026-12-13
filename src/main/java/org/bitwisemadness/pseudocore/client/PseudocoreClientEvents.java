@@ -1,4 +1,4 @@
-//? if !fabric {
+//? if neoforge {
 package org.bitwisemadness.pseudocore.client;
 
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -72,4 +72,54 @@ public final class PseudocoreClientEvents {
         });
     }
 }
-//?}
+//?} else {
+/*
+package org.bitwisemadness.pseudocore.client;
+
+import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import org.bitwisemadness.pseudocore.PseudocoreConstants;
+import org.bitwisemadness.pseudocore.registry.ModDataComponents;
+import org.bitwisemadness.pseudocore.registry.ModItems;
+
+/^*
+ * Client-only wiring on fabric: the orb tint handler registration and the
+ * empty/filled model predicate - the same two registrations the neoforge
+ * side makes, through this loader's seams. The glint's client half is
+ * #160's shimmer mixin (the client mixins config carries it); the foil
+ * itself needs no wiring: vanilla's {@code Item#isFoil} answers for the
+ * enchantment alone now that the filled state has its own layer.
+ *
+ * <p>The tint registration runs at client init (the entrypoint), the same
+ * moment neoforge's {@code RegisterColorHandlersEvent} fires. The predicate
+ * is vanilla's {@link ItemProperties} on both loaders - the only
+ * registration path either way.</p>
+ ^/
+public final class PseudocoreClientEvents {
+
+    private PseudocoreClientEvents() {
+    }
+
+    /^* Called from the fabric client entrypoint. ^/
+    public static void register() {
+        // Every tier shares the two-layer texture: layer0 tints to the
+        // captured mob, layer1 is the metal. Without this registration the
+        // orbs of a new tier would simply never take a colour.
+        ColorProviderRegistry.ITEM.register(PseudocoreTintHandler.TINT,
+                ModItems.all().toArray(Item[]::new));
+
+        // The empty/filled orb swap (#53): the predicate picks the glossy
+        // _filled twin while the stack holds a captured mob. The dragon half
+        // of the storage check is absent here - that line ships neoforge-only.
+        ResourceLocation filled =
+                ResourceLocation.fromNamespaceAndPath(PseudocoreConstants.MOD_ID, "filled");
+        for (Item item : ModItems.all()) {
+            ItemProperties.register(item, filled, (stack, level, entity, seed) ->
+                    stack.has(ModDataComponents.CONTAINED_MOB.get()) ? 1.0F : 0.0F);
+        }
+    }
+}
+
+*///?}
