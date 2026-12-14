@@ -1,4 +1,3 @@
-//? if !fabric {
 package org.bitwisemadness.pseudocore.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
@@ -13,6 +12,7 @@ import org.bitwisemadness.pseudocore.client.MobGlint;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.Shadow;
 
 /**
  * #160's shimmer pass: after the normal emission of a filled core's model,
@@ -44,6 +44,16 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = ItemRenderer.class, remap = true)
 public abstract class ItemRendererShimmerMixin {
 
+    /**
+     * The single model-emission call the redirect covers. Vanilla keeps it
+     * private (the neoforge patch widens it, which is why the neoforge arm's
+     * direct calls compile there); the shadow reaches it on both loaders.
+     */
+    @Shadow
+    protected abstract void renderModelLists(BakedModel model, ItemStack stack,
+                                              int combinedLight, int combinedOverlay,
+                                              PoseStack poseStack, VertexConsumer buffer);
+
     @Redirect(
             method = "render",
             at = @At(
@@ -59,7 +69,7 @@ public abstract class ItemRendererShimmerMixin {
                                        @Local RenderType baseType) {
         // Receiver as parameter 0: instance @Redirect validates `this` in the
         // signature even post-merge - omitting it fails apply (#168, alpha.1).
-        self.renderModelLists(model, stack, combinedLight, combinedOverlay, poseStack, buffer);
+        renderModelLists(model, stack, combinedLight, combinedOverlay, poseStack, buffer);
         var shimmer = MobGlint.typeFor(stack);
         if (shimmer == null) {
             return;
@@ -79,7 +89,7 @@ public abstract class ItemRendererShimmerMixin {
                 && pseudocore$directionalQuads(model) == 0) {
             shimmerModel = originalModel;
         }
-        self.renderModelLists(shimmerModel, stack, combinedLight, combinedOverlay, poseStack,
+        renderModelLists(shimmerModel, stack, combinedLight, combinedOverlay, poseStack,
                 shimmerBuffer);
     }
 
@@ -95,4 +105,3 @@ public abstract class ItemRendererShimmerMixin {
         return total;
     }
 }
-//?}
