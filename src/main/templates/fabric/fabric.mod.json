@@ -7,6 +7,7 @@
   "license": "${mod_license}",
   "environment": "*",
   "accessWidener": "pseudocore.accesswidener",
+  "mixins": ["pseudocore.mixins.json"],
   "entrypoints": {
     "main": ["org.bitwisemadness.pseudocore.fabric.PseudocoreFabric"],
     "client": ["org.bitwisemadness.pseudocore.fabric.PseudocoreClient"]
