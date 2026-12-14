@@ -121,19 +121,18 @@ public class PseudocoreItem extends Item {
         }
 
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType());
-        //? if neoforge {
-        if (PseudocoreConfig.COMMON.isBlacklisted(id)) {
+        if (PseudocoreConfig.isBlacklisted(id)) {
             // getDescription() is Component.translatable of the entity's own
             // description id, so the client resolves the name against whichever
             // mod's lang file defines the mob: "The Fire Dragon is too
             // powerful..." rather than "The fire_dragon is...". The tier names
-            // itself the same way too_grown does (#126).
+            // itself the same way too_grown does (#126). The accessor reads
+            // the TOML-tunable list on neoforge, the shipped defaults on
+            // fabric (the override layer lands with the config's next
+            // increment).
             return refuse(player, Component.translatable("pseudocore.message.too_powerful",
                     target.getType().getDescription(), stack.getHoverName()));
         }
-        //?}
-        // The fabric branch: the blacklist rides the server-config layer and
-        // the integrations 2c wires (the fabric accessor lands with them).
 
         // Per-tier capture limits - server-side like the blacklist, since they
         // read the SERVER config. An item outside the twelve tiers resolves to

@@ -13,7 +13,7 @@
     <suppress checks="RegexpMultiline" files="DragonPseudocoreItem.java" lines="60"/>
     <suppress checks="RegexpMultiline" files="DragonPseudocoreItem.java" lines="71"/>
     <suppress checks="RegexpMultiline" files="PseudocoreItem.java" lines="94"/>
-    <suppress checks="RegexpMultiline" files="PseudocoreItem.java" lines="126"/>
+    <suppress checks="RegexpMultiline" files="PseudocoreItem.java" lines="125"/>
     <suppress checks="RegexpMultiline" files="PseudocoreItem.java" lines="349"/>
     <suppress checks="RegexpMultiline" files="DragonHornItemMixin.java" lines="111"/>
     <suppress checks="RegexpMultiline" files="DragonHornItemMixin.java" lines="138"/>
