@@ -65,6 +65,59 @@ public final class PseudocoreConfig {
      * bosses, and the villager/colonist family. The neoforge TOML seeds the
      * config file with it; the fabric capture reads it directly.
      */
+    //? if fabric {
+    /*
+    // The JSON override layer (config/pseudocore.json): read once at init,
+    // keys mirroring the neoforge TOML's. Every key is optional; an absent,
+    // unreadable or malformed file leaves the defaults standing.
+    private static com.google.gson.JsonObject fabricOverrides;
+
+    public static void register() {
+        try {
+            var path = net.fabricmc.loader.api.FabricLoader.getInstance()
+                    .getConfigDir().resolve("pseudocore.json");
+            if (!java.nio.file.Files.exists(path)) {
+                return;
+            }
+            try (var reader = java.nio.file.Files.newBufferedReader(path)) {
+                fabricOverrides = com.google.gson.JsonParser.parseReader(reader)
+                        .getAsJsonObject();
+            }
+            org.bitwisemadness.pseudocore.PseudocoreConstants.LOGGER.info(
+                    "Loaded the fabric config overrides from {}", path);
+        } catch (Exception configNoise) {
+            org.bitwisemadness.pseudocore.PseudocoreConstants.LOGGER.warn(
+                    "Could not read the fabric config overrides; the defaults stand: {}",
+                    configNoise.toString());
+        }
+    }
+
+    private static com.google.gson.JsonObject section(String key) {
+        var value = fabricOverrides == null ? null : fabricOverrides.get(key);
+        return value != null && value.isJsonObject() ? value.getAsJsonObject() : null;
+    }
+
+    private static String stringOverride(String key) {
+        var value = fabricOverrides == null ? null : fabricOverrides.get(key);
+        return value == null || value.isJsonNull() ? null : value.getAsString();
+    }
+
+    private static Boolean booleanOverride(String key) {
+        var value = fabricOverrides == null ? null : fabricOverrides.get(key);
+        return value == null || value.isJsonNull() ? null : Boolean.valueOf(value.getAsBoolean());
+    }
+
+    private static Integer intOverride(String key) {
+        var value = fabricOverrides == null ? null : fabricOverrides.get(key);
+        return value == null || value.isJsonNull() ? null : Integer.valueOf(value.getAsInt());
+    }
+
+    private static Double doubleOverride(String key) {
+        var value = fabricOverrides == null ? null : fabricOverrides.get(key);
+        return value == null || value.isJsonNull() ? null : Double.valueOf(value.getAsDouble());
+    }
+    *///?}
+
     private static final List<String> BLACKLIST_DEFAULTS = List.of(
                             // Ice and Fire dragons - these belong to IaF's own horn.
                             "iceandfire:fire_dragon",
@@ -304,10 +357,12 @@ public final class PseudocoreConfig {
             return org.bitwisemadness.pseudocore.util.PseudocoreCosts.DEFAULT_XP_PER_MOB_HP;
         }
         //?} else {
-        /*// The fabric defaults layer reads the shipped constant; the TOML
-        // overrides land in Phase 2b.
-        return org.bitwisemadness.pseudocore.util.CaptureCostMath.DEFAULT_XP_PER_MOB_HP;
-*///?}
+        /*
+        Integer override_ = intOverride("captureCostXpPerMobHp");
+        return override_ == null
+                ? org.bitwisemadness.pseudocore.util.CaptureCostMath.DEFAULT_XP_PER_MOB_HP
+                : override_.intValue();
+        *///?}
     }
 
     /**
@@ -324,8 +379,10 @@ public final class PseudocoreConfig {
             return ScalingCurves.DEFAULT_REFERENCE;
         }
         //?} else {
-        /*return ScalingCurves.DEFAULT_REFERENCE;
-*///?}
+        /*
+        Double override_ = doubleOverride("paymentCurveReference");
+        return override_ == null ? ScalingCurves.DEFAULT_REFERENCE : override_.doubleValue();
+        *///?}
     }
 
     /**
@@ -343,8 +400,16 @@ public final class PseudocoreConfig {
             return ScalingCurves.LINEAR;
         }
         //?} else {
-        /*return ScalingCurves.LINEAR;
-*///?}
+        /*
+        var curves = section("paymentCurves");
+        if (curves != null) {
+            var value = curves.get(enchantmentPath);
+            if (value != null && !value.isJsonNull()) {
+                return value.getAsString();
+            }
+        }
+        return ScalingCurves.LINEAR;
+        *///?}
     }
 
     /** True when Tensura's integration is switched on. */
@@ -352,10 +417,10 @@ public final class PseudocoreConfig {
         //? if neoforge {
         return integrationEnabled(INTEGRATIONS.tensuraEnabled);
         //?} else {
-        /*// Fail-open, and mod-absence-gated again at the bridge: on fabric the
-        // Tensura integration's fabric branches are Phase 2c.
-        return true;
-*///?}
+        /*
+        Boolean override_ = booleanOverride("tensuraIntegration");
+        return override_ == null || override_.booleanValue();
+        *///?}
     }
 
     /** True when Ice and Fire CE's integration is switched on. */
@@ -363,8 +428,10 @@ public final class PseudocoreConfig {
         //? if neoforge {
         return integrationEnabled(INTEGRATIONS.iceAndFireEnabled);
         //?} else {
-        /*return true;
-*///?}
+        /*
+        Boolean override_ = booleanOverride("iceAndFireIntegration");
+        return override_ == null || override_.booleanValue();
+        *///?}
     }
 
     /**
@@ -381,8 +448,10 @@ public final class PseudocoreConfig {
         //? if neoforge {
         return integrationEnabled(INTEGRATIONS.respectAnalysisGating);
         //?} else {
-        /*return true;
-*///?}
+        /*
+        Boolean override_ = booleanOverride("respectAnalysisGating");
+        return override_ == null || override_.booleanValue();
+        *///?}
     }
 
     /**
@@ -423,6 +492,15 @@ public final class PseudocoreConfig {
         return COMMON.isBlacklisted(id);
         //?} else {
         /*
+        var value = fabricOverrides == null ? null : fabricOverrides.get("blacklistedEntities");
+        if (value != null && value.isJsonArray()) {
+            for (var entry : value.getAsJsonArray()) {
+                if (entry.getAsString().equals(id.toString())) {
+                    return true;
+                }
+            }
+            return false;
+        }
         return BLACKLIST_DEFAULTS.contains(id.toString());
         *///?}
     }
