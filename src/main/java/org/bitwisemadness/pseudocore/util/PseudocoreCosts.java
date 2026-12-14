@@ -630,6 +630,30 @@ public final class PseudocoreCosts {
         return shaped(curve, ep) * (1.0D - reductionFor(reduction));
     }
 
+    /^*
+     * The wallet the next charge will draw from, as the tooltip's Payment
+     * value (#186): the native answer - the pool split with Tensura, or
+     * experience points without. The routed payment's wallet rides the
+     * neoforge side (core's fabric API phase).
+     ^/
+    public static net.minecraft.network.chat.Component paymentValue(
+            net.minecraft.core.HolderLookup.Provider registries, ItemStack core) {
+        if (!TensuraBridge.isLoaded()) {
+            return net.minecraft.network.chat.Component.translatable(
+                    "pseudocore.tooltip.payment.xp");
+        }
+        if (ModEnchantments.has(registries, core, ModEnchantments.WARRIORS_AURA)) {
+            return net.minecraft.network.chat.Component.translatable(
+                    "pseudocore.tooltip.payment.aura");
+        }
+        if (ModEnchantments.has(registries, core, ModEnchantments.WIZARDS_MAGICULES)) {
+            return net.minecraft.network.chat.Component.translatable(
+                    "pseudocore.tooltip.payment.magicule");
+        }
+        return net.minecraft.network.chat.Component.translatable(
+                "pseudocore.tooltip.payment.split");
+    }
+
     /^* XP points, never levels: total points checked, then deducted. ^/
     private static Optional<Component> chargeXp(ServerPlayer player, LivingEntity mob, int reduction) {
         long cost = xpCost(mob.getMaxHealth(), PseudocoreConfig.captureCostXpPerMobHp(), reduction);

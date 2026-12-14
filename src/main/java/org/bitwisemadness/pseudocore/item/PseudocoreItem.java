@@ -1,8 +1,6 @@
 package org.bitwisemadness.pseudocore.item;
 
-//? if neoforge {
 import java.util.List;
-//?}
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
@@ -22,9 +20,7 @@ import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-//? if neoforge {
 import net.minecraft.world.item.TooltipFlag;
-//?}
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.phys.Vec3;
 import org.bitwisemadness.pseudocore.config.PseudocoreConfig;
@@ -33,9 +29,7 @@ import org.bitwisemadness.pseudocore.registry.ModDataComponents;
 import org.bitwisemadness.pseudocore.registry.ModEnchantments;
 import org.bitwisemadness.pseudocore.registry.ModGameRules;
 import org.bitwisemadness.pseudocore.util.EntityDataHelper;
-//? if neoforge {
 import org.bitwisemadness.pseudocore.util.TooltipHelper;
-//?}
 import org.bitwisemadness.pseudocore.util.PseudocoreCosts;
 import org.bitwisemadness.pseudocore.util.TensuraBridge;
 
@@ -430,7 +424,6 @@ public class PseudocoreItem extends Item {
     // Tooltip
     // ------------------------------------------------------------------
 
-    //? if neoforge {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
@@ -448,5 +441,4 @@ public class PseudocoreItem extends Item {
         TooltipHelper.addLines(tooltip, comp.entityType(), comp.entityData(), context.registries());
         TooltipHelper.addPaymentLine(tooltip, stack, context.registries());
     }
-    //?}
 }

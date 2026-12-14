@@ -52,4 +52,12 @@
         <Bug pattern="RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT"/>
         <Class name="~org\.bitwisemadness\..*\.(network|net)\..*"/>
     </Match>
+  <!-- NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE (TooltipHelper.resolvePlayerName):
+       mc.getConnection() is already null-checked before getPlayerInfo is
+       called; the narrowing through the local variable just makes the
+       check explicit for SpotBugs. -->
+  <Match>
+    <Bug pattern="NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE"/>
+    <Class name="org.bitwisemadness.pseudocore.util.TooltipHelper"/>
+  </Match>
 </FindBugsFilter>

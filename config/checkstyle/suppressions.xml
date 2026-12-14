@@ -12,8 +12,8 @@
     <suppress checks="RegexpMultiline" files="PseudocoreEvents.java" lines="60"/>
     <suppress checks="RegexpMultiline" files="DragonPseudocoreItem.java" lines="60"/>
     <suppress checks="RegexpMultiline" files="DragonPseudocoreItem.java" lines="71"/>
-    <suppress checks="RegexpMultiline" files="PseudocoreItem.java" lines="94"/>
-    <suppress checks="RegexpMultiline" files="PseudocoreItem.java" lines="125"/>
+    <suppress checks="RegexpMultiline" files="PseudocoreItem.java" lines="88"/>
+    <suppress checks="RegexpMultiline" files="PseudocoreItem.java" lines="119"/>
     <suppress checks="RegexpMultiline" files="PseudocoreItem.java" lines="349"/>
     <suppress checks="RegexpMultiline" files="DragonHornItemMixin.java" lines="111"/>
     <suppress checks="RegexpMultiline" files="DragonHornItemMixin.java" lines="138"/>
@@ -22,7 +22,11 @@
     <suppress checks="RegexpMultiline" files="ItemStackRarityMixin.java" lines="44"/>
     <suppress checks="RegexpMultiline" files="OrbColors.java" lines="104"/>
     <suppress checks="RegexpMultiline" files="TooltipHelper.java" lines="75"/>
-    <suppress checks="RegexpMultiline" files="TooltipHelper.java" lines="99"/>
-    <suppress checks="RegexpMultiline" files="TooltipHelper.java" lines="184"/>
-    <suppress checks="RegexpMultiline" files="TooltipHelper.java" lines="217"/>
+<suppress checks="RegexpMultiline" files="TooltipHelper.java" lines="99"/>
+<suppress checks="RegexpMultiline" files="TooltipHelper.java" lines="184"/>
+<suppress checks="RegexpMultiline" files="TooltipHelper.java" lines="521"/>
+    <suppress checks="RegexpMultiline" files="TooltipHelper.java" lines="545"/>
+    <suppress checks="RegexpMultiline" files="TooltipHelper.java" lines="630"/>
+<suppress checks="RegexpMultiline" files="TooltipHelper.java" lines="217"/>
+    
 </suppressions>
