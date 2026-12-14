@@ -2,8 +2,8 @@ package org.bitwisemadness.pseudocore.item;
 
 //? if neoforge {
 import java.util.List;
-import java.util.Optional;
 //?}
+import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
@@ -35,9 +35,9 @@ import org.bitwisemadness.pseudocore.registry.ModGameRules;
 import org.bitwisemadness.pseudocore.util.EntityDataHelper;
 //? if neoforge {
 import org.bitwisemadness.pseudocore.util.PseudocoreCosts;
-import org.bitwisemadness.pseudocore.util.TensuraBridge;
 import org.bitwisemadness.pseudocore.util.TooltipHelper;
 //?}
+import org.bitwisemadness.pseudocore.util.TensuraBridge;
 
 /**
  * The Pseudocore: captures any mob with its full NBT and releases it later.
@@ -152,7 +152,6 @@ public class PseudocoreItem extends Item {
         if (!limits.allowTamedMobs() && isVanillaTamed(target)) {
             return refuse(player, Component.translatable("pseudocore.message.tamed"));
         }
-        //? if neoforge {
         if (!limits.allowTensuraNamed() && TensuraBridge.isNamed(target)) {
             return refuse(player, Component.translatable("pseudocore.message.named"));
         }
@@ -166,9 +165,6 @@ public class PseudocoreItem extends Item {
                         target.getType().getDescription(), stack.getHoverName()));
             }
         }
-        //?}
-        // The fabric branch: the named and EP axes ride the Tensura
-        // integration (Phase 2c) - the standalone capture enforces vanilla.
 
         CompoundTag data = EntityDataHelper.saveWithoutId(target);
         UUID uuid = target.getUUID();
@@ -274,14 +270,12 @@ public class PseudocoreItem extends Item {
         }
 
         // Tensura ownership - its owner is authoritative when present.
-        //? if neoforge {
         if (TensuraBridge.isLoaded()) {
             Optional<UUID> tensuraOwner = TensuraBridge.readOwner(target);
             if (tensuraOwner.isPresent() && !tensuraOwner.get().equals(player.getUUID())) {
                 return false;
             }
         }
-        //?}
 
         return true;
     }
@@ -310,11 +304,7 @@ public class PseudocoreItem extends Item {
         if (isVanillaTamed(target)) {
             return true;
         }
-        //? if neoforge {
         return TensuraBridge.isLoaded() && TensuraBridge.readOwner(target).isPresent();
-        //?} else {
-        /*return false;
-        *///?}
     }
 
     // ------------------------------------------------------------------
@@ -442,11 +432,9 @@ public class PseudocoreItem extends Item {
     private static void transferOwnership(LivingEntity entity, Player player) {
         UUID newOwner = player.getUUID();
 
-        //? if neoforge {
         if (TensuraBridge.isLoaded()) {
             TensuraBridge.transferOwnership(entity, newOwner);
         }
-        //?}
 
         if (entity instanceof TamableAnimal tamable) {
             tamable.setOwnerUUID(newOwner);

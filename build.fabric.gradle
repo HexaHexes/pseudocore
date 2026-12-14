@@ -92,7 +92,23 @@ repositories {
             password = System.getenv('GITHUB_TOKEN') ?: project.findProperty('gpr.key')
         }
     }
+    // Tensura + ManasCore resolve from CurseMaven (the same scheme the
+    // neoforge node uses).
+    maven {
+        url = uri('https://cursemaven.com')
+        content { includeGroup 'curse.maven' }
+    }
 }
+
+// The ManasCore fabric jar nests its sub-modules under META-INF/jars; the
+// storage module (StorageHolder) is the one the EP/ownership reads compile
+// against. Same extraction shape as the neoforge node.
+configurations {
+    manascoreModules
+}
+
+def manascoreModuleJars = files(fileTree(dir: layout.buildDirectory.dir('manascore-modules').get().asFile, include: '**/*.jar'))
+manascoreModuleJars.builtBy 'extractManascoreModules'
 
 dependencies {
     minecraft "com.mojang:minecraft:${mc}"
@@ -106,10 +122,25 @@ dependencies {
     // fabric build. Compile-only: the published jar never bundles it, and
     // the player's game supplies it (mob-info-common is on both loaders).
     modCompileOnly "org.bitwisemadness.mobinfocommon:mob_info_common:fabric-1.21.1-1.0.1-alpha.05"
+    // Tensura + ManasCore: the EP/ownership reads compile against the real
+    // API (the fabric builds at the neoforge pin's parity). Compile-only -
+    // the published jar never bundles them, and the bridge gates every call
+    // on the mod presence at runtime.
+    modCompileOnly "curse.maven:tensura-reincarnated-643695:8793357" // tensura-fabric-2.0.1.3
+    manascoreModules "curse.maven:manascore-619025:8022424" // manascore-fabric-4.0.0.2
+    // The storage module (StorageHolder/StorageKey) comes out of the nested
+    // jars; the single-file mod dep lets loom remap it to mojmap.
+    modCompileOnly files(layout.buildDirectory.file('manascore-modules/META-INF/jars/manascore-storage-fabric-4.0.0.2.jar'))
 
     testImplementation platform('org.junit:junit-bom:5.10.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.register('extractManascoreModules', Sync) {
+    from { zipTree(configurations.manascoreModules.singleFile) }
+    include 'META-INF/jars/*.jar'
+    into layout.buildDirectory.dir('manascore-modules')
 }
 
 test {
