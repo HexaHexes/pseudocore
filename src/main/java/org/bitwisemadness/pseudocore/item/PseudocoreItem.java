@@ -34,9 +34,9 @@ import org.bitwisemadness.pseudocore.registry.ModEnchantments;
 import org.bitwisemadness.pseudocore.registry.ModGameRules;
 import org.bitwisemadness.pseudocore.util.EntityDataHelper;
 //? if neoforge {
-import org.bitwisemadness.pseudocore.util.PseudocoreCosts;
 import org.bitwisemadness.pseudocore.util.TooltipHelper;
 //?}
+import org.bitwisemadness.pseudocore.util.PseudocoreCosts;
 import org.bitwisemadness.pseudocore.util.TensuraBridge;
 
 /**
@@ -173,28 +173,10 @@ public class PseudocoreItem extends Item {
         // discounted by core_efficiency. Charged before anything is stored, so
         // a refusal stores nothing and takes nothing.
         if (player instanceof ServerPlayer serverPlayer) {
-            //? if neoforge {
             var costRefusal = PseudocoreCosts.charge(serverPlayer, target, stack);
             if (costRefusal.isPresent()) {
                 return refuse(player, costRefusal.get());
             }
-            //?} else {
-            /*
-            // The standalone XP wallet: the same CaptureCostMath backend
-            // PseudocoreCosts uses, charging whole XP points with the
-            // core_efficiency discount, without the EP/MP pools (Phase 2c).
-            int reduction = ModEnchantments.levelOf(player.level().registryAccess(),
-                    stack, ModEnchantments.CORE_EFFICIENCY);
-            long cost = org.bitwisemadness.pseudocore.util.CaptureCostMath.xpCost(
-                    target.getMaxHealth(),
-                    org.bitwisemadness.pseudocore.util.CaptureCostMath.DEFAULT_XP_PER_MOB_HP,
-                    reduction);
-            if (serverPlayer.totalExperience < cost) {
-                return refuse(player, Component.translatable(
-                        "pseudocore.message.insufficient_xp", cost));
-            }
-            serverPlayer.giveExperiencePoints((int) -cost);
-            *///?}
         }
 
         stack.set(ModDataComponents.CONTAINED_MOB.get(),
