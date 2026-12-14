@@ -59,6 +59,116 @@ public final class PseudocoreConfig {
      * uncapped: the cap of caps must not be the thing that says no. Between
      * anchors the values interpolate.</p>
      */
+    /**
+     * The shipped blacklist (#56): the entity types both loaders seed - IaF's
+     * dragons (their own horn's business), the story encounter mobs, the
+     * bosses, and the villager/colonist family. The neoforge TOML seeds the
+     * config file with it; the fabric capture reads it directly.
+     */
+    private static final List<String> BLACKLIST_DEFAULTS = List.of(
+                            // Ice and Fire dragons - these belong to IaF's own horn.
+                            "iceandfire:fire_dragon",
+                            "iceandfire:ice_dragon",
+                            "iceandfire:lightning_dragon",
+
+                            // Named encounter mobs: pocketing them would skip a story
+                            // encounter - Tensura's orc/goblin/lizardman/daemon ranks
+                            // and Mysticism's spirit wolf (bosses are the group below).
+                            "tensura:orc",
+                            "tensura:orc_lord",
+                            "tensura:goblin",
+                            "tensura:lizardman",
+                            "tensura:arch_daemon",
+                            "tensura:greater_daemon",
+                            "tensura:lesser_daemon",
+                            "mysticism:okami",
+
+                            // Bosses: a ServerBossEvent is the real marker, but L Ender's
+                            // Cataclysm and Mowzie's Mobs route their bars through helper
+                            // classes - those ids came from Boss Checklist's verified catalog.
+                            "iceandfire:dread_queen",
+                            "tensura:gazel_dwargo",
+                            "tensura:hinata_sakaguchi",
+                            "tensura:akash",
+                            "tensura:charybdis",
+                            "tensura:elemental_colossus",
+                            "tensura:ifrit",
+                            "tensura:orc_disaster",
+                            "tensura:supermassive_slime",
+                            "tensura:sylphide",
+                            "tensura:undine",
+                            "tensura:war_gnome",
+
+                            // Tensura's add-ons.
+                            "tensura_neb:carrion",
+                            "tensura_neb:luminous_valentine",
+                            "tensura_neb:rimuru_ogre_fight",
+                            "foxboss:milim",
+                            "mysticism:memoires",
+                            "nightmareutils:otherworlder",
+                            "nightmareutils:shinro_nakuba_maximum",
+
+                            // L Ender's Cataclysm.
+                            "cataclysm:netherite_monstrosity",
+                            "cataclysm:ender_guardian",
+                            "cataclysm:the_harbinger",
+                            "cataclysm:ancient_remnant",
+                            "cataclysm:the_leviathan",
+                            "cataclysm:scylla",
+                            "cataclysm:maledictus",
+                            "cataclysm:ignis",
+                            "cataclysm:amethyst_crab",
+                            "cataclysm:coralssus",
+                            "cataclysm:ender_golem",
+                            "cataclysm:wadjet",
+                            "cataclysm:ignited_revenant",
+                            "cataclysm:clawdian",
+                            "cataclysm:the_prowler",
+                            "cataclysm:aptrgangr",
+                            "cataclysm:kobolediator",
+
+                            "mowziesmobs:ferrous_wroughtnaut",
+                            "mowziesmobs:umvuthi",
+                            "mowziesmobs:frostmaw",
+                            "mowziesmobs:sculptor",
+
+                            "block_factorys_bosses:sandworm",
+                            "block_factorys_bosses:yeti",
+                            "block_factorys_bosses:kraken",
+                            "block_factorys_bosses:infernal_dragon",
+                            "block_factorys_bosses:underworld_knight",
+
+                            // Born in Chaos spells its horse-less form "withouta".
+                            "born_in_chaos_v1:lord_pumpkinhead",
+                            "born_in_chaos_v1:lord_pumpkinhead_head",
+                            "born_in_chaos_v1:lord_pumpkinhead_withouta_horse",
+
+                            "aquamirae:eel",
+                            "aquamirae:captain_cornelia",
+                            "darkdoppelganger:dark_doppelganger",
+                            "illagerinvasion:invoker",
+                            "irons_spellbooks:dead_king",
+                            "irons_spellbooks:fire_boss",
+                            "mythsandlegends:black_charro",
+                            "mythsandlegends:cogwork_construct",
+                            "mythsandlegends:warborn_aegis",
+                            "netherman:azazel",
+                            "netherman:azazel_human",
+
+                            // Vanilla's own bosses, which are world-altering to pocket.
+                            "minecraft:ender_dragon",
+                            "minecraft:wither",
+                            "minecraft:elder_guardian",
+
+                            // Villagers, their guards, ribbits and MineColonies colonists.
+                            "minecraft:villager",
+                            "guardvillagers:guard",
+                            "ribbits:ribbit",
+                            "wandering_ribbit:wandering_ribbit",
+                            "guardribbits:guard_ribbit",
+                            "minecolonies:citizen"
+                    );
+
     private static final List<Tier> TIERS = List.of(
             new Tier("copper", 1_500),
             new Tier("iron", 7_500),
@@ -302,6 +412,21 @@ public final class PseudocoreConfig {
      * say. Items that are not tiers get the permissive no-op limits, so an
      * unknown item never accidentally limits anything.
      */
+    /**
+     * The capture blacklist (#56): the shipped list, TOML-tunable on
+     * neoforge (the config file's {@code blacklistedEntities}) and shipped
+     * as-is on fabric (the override layer lands with the config's next
+     * increment).
+     */
+    public static boolean isBlacklisted(net.minecraft.resources.ResourceLocation id) {
+        //? if neoforge {
+        return COMMON.isBlacklisted(id);
+        //?} else {
+        /*
+        return BLACKLIST_DEFAULTS.contains(id.toString());
+        *///?}
+    }
+
     public static TierLimits tierLimits(Item item) {
         //? if neoforge {
         return COMMON.limits(tierKey(item));
@@ -476,109 +601,7 @@ public final class PseudocoreConfig {
                             "Adding or removing ids here changes which mobs are exempt.",
                             "Note this list only seeds a new config file - an existing one is",
                             "left exactly as you saved it.")
-                    .defineListAllowEmpty("blacklistedEntities", List.of(
-                            // Ice and Fire dragons - these belong to IaF's own horn.
-                            "iceandfire:fire_dragon",
-                            "iceandfire:ice_dragon",
-                            "iceandfire:lightning_dragon",
-
-                            // Named encounter mobs: pocketing them would skip a story
-                            // encounter - Tensura's orc/goblin/lizardman/daemon ranks
-                            // and Mysticism's spirit wolf (bosses are the group below).
-                            "tensura:orc",
-                            "tensura:orc_lord",
-                            "tensura:goblin",
-                            "tensura:lizardman",
-                            "tensura:arch_daemon",
-                            "tensura:greater_daemon",
-                            "tensura:lesser_daemon",
-                            "mysticism:okami",
-
-                            // Bosses: a ServerBossEvent is the real marker, but L Ender's
-                            // Cataclysm and Mowzie's Mobs route their bars through helper
-                            // classes - those ids came from Boss Checklist's verified catalog.
-                            "iceandfire:dread_queen",
-                            "tensura:gazel_dwargo",
-                            "tensura:hinata_sakaguchi",
-                            "tensura:akash",
-                            "tensura:charybdis",
-                            "tensura:elemental_colossus",
-                            "tensura:ifrit",
-                            "tensura:orc_disaster",
-                            "tensura:supermassive_slime",
-                            "tensura:sylphide",
-                            "tensura:undine",
-                            "tensura:war_gnome",
-
-                            // Tensura's add-ons.
-                            "tensura_neb:carrion",
-                            "tensura_neb:luminous_valentine",
-                            "tensura_neb:rimuru_ogre_fight",
-                            "foxboss:milim",
-                            "mysticism:memoires",
-                            "nightmareutils:otherworlder",
-                            "nightmareutils:shinro_nakuba_maximum",
-
-                            // L Ender's Cataclysm.
-                            "cataclysm:netherite_monstrosity",
-                            "cataclysm:ender_guardian",
-                            "cataclysm:the_harbinger",
-                            "cataclysm:ancient_remnant",
-                            "cataclysm:the_leviathan",
-                            "cataclysm:scylla",
-                            "cataclysm:maledictus",
-                            "cataclysm:ignis",
-                            "cataclysm:amethyst_crab",
-                            "cataclysm:coralssus",
-                            "cataclysm:ender_golem",
-                            "cataclysm:wadjet",
-                            "cataclysm:ignited_revenant",
-                            "cataclysm:clawdian",
-                            "cataclysm:the_prowler",
-                            "cataclysm:aptrgangr",
-                            "cataclysm:kobolediator",
-
-                            "mowziesmobs:ferrous_wroughtnaut",
-                            "mowziesmobs:umvuthi",
-                            "mowziesmobs:frostmaw",
-                            "mowziesmobs:sculptor",
-
-                            "block_factorys_bosses:sandworm",
-                            "block_factorys_bosses:yeti",
-                            "block_factorys_bosses:kraken",
-                            "block_factorys_bosses:infernal_dragon",
-                            "block_factorys_bosses:underworld_knight",
-
-                            // Born in Chaos spells its horse-less form "withouta".
-                            "born_in_chaos_v1:lord_pumpkinhead",
-                            "born_in_chaos_v1:lord_pumpkinhead_head",
-                            "born_in_chaos_v1:lord_pumpkinhead_withouta_horse",
-
-                            "aquamirae:eel",
-                            "aquamirae:captain_cornelia",
-                            "darkdoppelganger:dark_doppelganger",
-                            "illagerinvasion:invoker",
-                            "irons_spellbooks:dead_king",
-                            "irons_spellbooks:fire_boss",
-                            "mythsandlegends:black_charro",
-                            "mythsandlegends:cogwork_construct",
-                            "mythsandlegends:warborn_aegis",
-                            "netherman:azazel",
-                            "netherman:azazel_human",
-
-                            // Vanilla's own bosses, which are world-altering to pocket.
-                            "minecraft:ender_dragon",
-                            "minecraft:wither",
-                            "minecraft:elder_guardian",
-
-                            // Villagers, their guards, ribbits and MineColonies colonists.
-                            "minecraft:villager",
-                            "guardvillagers:guard",
-                            "ribbits:ribbit",
-                            "wandering_ribbit:wandering_ribbit",
-                            "guardribbits:guard_ribbit",
-                            "minecolonies:citizen"
-                    ), () -> "", entry -> entry instanceof String s && s.contains(":"));
+                    .defineListAllowEmpty("blacklistedEntities", BLACKLIST_DEFAULTS, () -> "", entry -> entry instanceof String s && s.contains(":"));
 
             builder.push("tiers");
             Map<String, TierSection> tierSections = new LinkedHashMap<>();
