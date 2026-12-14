@@ -92,6 +92,19 @@ repositories {
             password = System.getenv('GITHUB_TOKEN') ?: project.findProperty('gpr.key')
         }
     }
+    // Tensura + ManasCore resolve from CurseMaven (the same scheme the
+    // neoforge node uses).
+    maven {
+        url = uri('https://cursemaven.com')
+        content { includeGroup 'curse.maven' }
+    }
+}
+
+// The ManasCore fabric jar nests its sub-modules under META-INF/jars; the
+// storage module (StorageHolder/StorageKey) is the one the EP/ownership
+// reads compile against.
+configurations {
+    manascoreModules
 }
 
 dependencies {
@@ -106,10 +119,38 @@ dependencies {
     // fabric build. Compile-only: the published jar never bundles it, and
     // the player's game supplies it (mob-info-common is on both loaders).
     modCompileOnly "org.bitwisemadness.mobinfocommon:mob_info_common:fabric-1.21.1-1.0.1-alpha.05"
+    // Tensura + ManasCore: the EP/ownership reads compile against the real
+    // API (the fabric builds at the neoforge pin's parity). Compile-only -
+    // the published jar never bundles them, and the bridge gates every call
+    // on the mod presence at runtime.
+    modCompileOnly "curse.maven:tensura-reincarnated-643695:8793357" // tensura-fabric-2.0.1.3
+    manascoreModules "curse.maven:manascore-619025:8022424" // manascore-fabric-4.0.0.2
 
     testImplementation platform('org.junit:junit-bom:5.10.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// Loom reads the modCompileOnly files during the Minecraft setup (at
+// configuration time, before any task can run), so the nested storage module
+// is extracted EAGERLY here - after the dependency declaration above, before
+// anything reads the file. The neoforge node's task+builtBy shape works
+// because MDG resolves lazily; loom does not.
+def manascoreModulesDir = layout.buildDirectory.dir('manascore-modules').get().asFile
+def manascoreStorageJar = new File(manascoreModulesDir, 'META-INF/jars/manascore-storage-fabric-4.0.0.2.jar')
+if (!manascoreStorageJar.exists()) {
+    def manascoreJar = configurations.manascoreModules.singleFile
+    copy {
+        from zipTree(manascoreJar)
+        include 'META-INF/jars/*.jar'
+        into manascoreModulesDir
+    }
+}
+
+// The storage module rides the compile classpath remapped to mojmap; the
+// eager extraction above guarantees the file exists at this point.
+dependencies {
+    modCompileOnly files(manascoreStorageJar)
 }
 
 test {
