@@ -23,9 +23,10 @@ import org.bitwisemadness.pseudocore.util.ScalingCurves;
  * <p>On NeoForge the values back onto {@link ModConfigSpec} specs registered
  * through the mod container ({@code pseudocore-server.toml},
  * {@code pseudocore-common.toml}, {@code pseudocore-client.toml}). On Fabric
- * the same accessors read the shipped defaults straight out of the tier
- * records below - the TOML override layer lands in Phase 2b - so every
- * getter's answer is identical on both loaders until a pack edits a file.</p>
+ * the same accessors read the shipped defaults out of the tier records,
+ * overridable through {@code config/pseudocore.json} (the keys mirror the
+ * TOML's), so every getter's answer is identical on both loaders until a
+ * pack edits a file.</p>
  *
  * <p>The three value groups on NeoForge:</p>
  *
@@ -509,8 +510,22 @@ public final class PseudocoreConfig {
         //? if neoforge {
         return COMMON.limits(tierKey(item));
         //?} else {
-        /*return defaultsLimits(tierKey(item));
-*///?}
+        /*
+        String key = tierKey(item);
+        TierLimits defaults = defaultsLimits(key);
+        var section = section("tiers");
+        if (section == null || !section.has(key)) {
+            return defaults;
+        }
+        var entry = section.getAsJsonObject(key);
+        double maxEP = entry.has("maxEP") && !entry.get("maxEP").isJsonNull()
+                ? entry.get("maxEP").getAsDouble() : defaults.maxEP();
+        boolean tamed = entry.has("allowTamedMobs") && !entry.get("allowTamedMobs").isJsonNull()
+                ? entry.get("allowTamedMobs").getAsBoolean() : defaults.allowTamedMobs();
+        boolean named = entry.has("allowTensuraNamed") && !entry.get("allowTensuraNamed").isJsonNull()
+                ? entry.get("allowTensuraNamed").getAsBoolean() : defaults.allowTensuraNamed();
+        return new TierLimits(maxEP, tamed, named);
+        *///?}
     }
 
     /**
@@ -542,8 +557,26 @@ public final class PseudocoreConfig {
         //? if neoforge {
         return COMMON.dragonTierLimits(dragonTierKey(item));
         //?} else {
-        /*return defaultsDragonLimits(dragonTierKey(item));
-*///?}
+        /*
+        String key = dragonTierKey(item);
+        DragonTierLimits defaults = defaultsDragonLimits(key);
+        var section = section("dragonTiers");
+        if (section == null || !section.has(key)) {
+            return defaults;
+        }
+        var entry = section.getAsJsonObject(key);
+        double maxEP = entry.has("maxEP") && !entry.get("maxEP").isJsonNull()
+                ? entry.get("maxEP").getAsDouble() : defaults.maxEP();
+        boolean tamed = entry.has("allowTamedMobs") && !entry.get("allowTamedMobs").isJsonNull()
+                ? entry.get("allowTamedMobs").getAsBoolean() : defaults.allowTamedMobs();
+        boolean named = entry.has("allowTensuraNamed") && !entry.get("allowTensuraNamed").isJsonNull()
+                ? entry.get("allowTensuraNamed").getAsBoolean() : defaults.allowTensuraNamed();
+        int stage = entry.has("maxStage") && !entry.get("maxStage").isJsonNull()
+                ? entry.get("maxStage").getAsInt() : defaults.maxStage();
+        String element = entry.has("requiredElement") && !entry.get("requiredElement").isJsonNull()
+                ? entry.get("requiredElement").getAsString() : defaults.requiredElement();
+        return new DragonTierLimits(maxEP, tamed, named, stage, element);
+        *///?}
     }
 
     /**
