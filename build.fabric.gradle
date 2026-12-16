@@ -125,6 +125,11 @@ dependencies {
     // on the mod presence at runtime.
     modCompileOnly "curse.maven:tensura-reincarnated-643695:8793357" // tensura-fabric-2.0.1.3
     manascoreModules "curse.maven:manascore-619025:8022424" // manascore-fabric-4.0.0.2
+    // Gear Evolution: the tool-specialization trait reads/writes compile
+    // against the real API (the fabric twin of the neoforge pin's 1.3.0
+    // release). Compile-only - the bridge gates every call on the mod
+    // presence at runtime, and the clear path is raw component data.
+    modCompileOnly "curse.maven:gearevolution-1501711:9122256" // gearevolution-fabric-1.3.0
 
     testImplementation platform('org.junit:junit-bom:5.10.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'

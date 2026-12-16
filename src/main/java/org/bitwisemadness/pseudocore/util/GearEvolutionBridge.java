@@ -1,10 +1,11 @@
-//? if !fabric {
 package org.bitwisemadness.pseudocore.util;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+//? if !fabric {
 import net.neoforged.fml.ModList;
+//?}
 
 /**
  * The Gear Evolution touchpoints this mod needs: the tool-specialization
@@ -32,8 +33,14 @@ public final class GearEvolutionBridge {
 
     /** True while Gear Evolution is installed. */
     public static boolean isLoaded() {
+        //? if fabric {
+        /*
+        return net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded(GE_MOD_ID);
+        */
+        //?} else {
         ModList modList = ModList.get();
         return modList != null && modList.isLoaded(GE_MOD_ID);
+        //?}
     }
 
     /**
@@ -77,4 +84,3 @@ public final class GearEvolutionBridge {
         });
     }
 }
-//?}
